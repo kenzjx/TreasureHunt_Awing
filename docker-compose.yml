@@ -1,0 +1,31 @@
+version: '3.9'
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Api/Dockerfile
+    container_name: backend
+    environment:
+      - ASPNETCORE_URLS=http://+:5000
+    ports:
+      - "5000:5000"
+    networks:
+      - treasure
+
+  frontend:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    container_name: frontend
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_BASE=http://backend:5000
+    ports:
+      - "8080:80"
+    networks:
+      - treasure
+
+networks:
+  treasure:
+    driver: bridge
