@@ -10,7 +10,7 @@ public class CreateProblemValidation
         
         if(dto.P < 1 || dto.P > dto.N * dto.M) return Results.BadRequest("p nằm trong khoảng 1 đến n * m");
 
-        if (dto.Matrix.Length == dto.N)
+        if (dto.Matrix.Length != dto.N)
             return Results.BadRequest("độ dài ma trận không hợp lệ!")
                 ;
         int countP = 0;

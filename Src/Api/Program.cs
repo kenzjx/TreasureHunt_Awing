@@ -18,7 +18,7 @@ builder.Services.AddCors(opt =>
         ;
 });
 var app = builder.Build();
-
+app.UseCors("dev");
 
 using (var scope = app.Services.CreateScope())
 {

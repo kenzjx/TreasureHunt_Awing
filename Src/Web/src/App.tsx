@@ -99,9 +99,9 @@ function App() {
         throw new Error(txt);
       }
 
-      setSnack({ severity: "success", msg: "Saved and solved!" });
+      setSnack({ severity: "success", msg: "saved" });
     } catch (e: any) {
-      setSnack({ severity: "error", msg: e.message ?? "Request failed" });
+      setSnack({ severity: "error", msg: e.message ?? "Error load data!" });
     }
   }
 
@@ -178,7 +178,7 @@ function App() {
                 <Alert severity="warning" sx={{ mt: 2 }}>{validation[0]}</Alert>
               )}
               <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
-                <Button variant="contained" disabled={ validation.length > 0} onClick={saveAndSolve}>Save & Solve</Button>
+                <Button variant="contained" disabled={ validation.length > 0} onClick={saveAndSolve}>Save</Button>
               </Stack>
             </Box>
           </Paper>
