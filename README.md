@@ -1,6 +1,36 @@
-# Treasure Hunt – Fullstack (C# + React TS)
+# Treasure Hunt – Fullstack (C# + React TS) + Sqlite
 
 ## Run (local dev)
+
+(root)
+  docker-compose.yml
+  README.md
+  Src/
+    Api/                 # Backend C# (.NET 9)
+      Program.cs
+      DTO/
+        CreatProblemDto.cs
+        ProblemDetailDto.cs
+        ProblemSummaryDto.cs
+      Models/
+        Problem.cs
+        Result.cs
+        TreasureContext.cs
+      Validation/
+        CreateProblemValidation
+      Treasure.Api.csproj
+      Dockerfile
+    Web/                 # Frontend React + TS + MUI
+      package.json
+      tsconfig.json
+      vite.config.ts
+      index.html
+      Dockerfile
+      src/
+        main.tsx
+        types.ts
+        App.tsx
+
 Backend:
 ```bash
 cd Api

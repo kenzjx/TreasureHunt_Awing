@@ -148,3 +148,4 @@ C:\Users\phong\OneDrive\Desktop\Treasure Hunt\Src\Api\obj\Debug\net9.0\refint\Ap
 C:\Users\phong\OneDrive\Desktop\Treasure Hunt\Src\Api\obj\Debug\net9.0\Api.pdb
 C:\Users\phong\OneDrive\Desktop\Treasure Hunt\Src\Api\obj\Debug\net9.0\Api.genruntimeconfig.cache
 C:\Users\phong\OneDrive\Desktop\Treasure Hunt\Src\Api\obj\Debug\net9.0\ref\Api.dll
+C:\Users\phong\OneDrive\Desktop\Treasure Hunt\Src\Api\obj\Debug\net9.0\Api.sourcelink.json

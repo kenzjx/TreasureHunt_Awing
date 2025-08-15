@@ -1,8 +1,11 @@
 FROM node:20-alpine AS build
 WORKDIR /app
-COPY web/package.json web/package-lock.json* ./
+COPY Src/Web/package.json Src/Web/package-lock.json* ./
 RUN npm i --frozen-lockfile || npm i
-COPY web/. ./
+COPY Src/Web/. ./
+# Allow overriding API base at build time: docker compose sets VITE_API_BASE
+ARG VITE_API_BASE
+ENV VITE_API_BASE=${VITE_API_BASE}
 RUN npm run build
 
 FROM nginx:alpine
