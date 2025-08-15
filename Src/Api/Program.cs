@@ -30,8 +30,39 @@ app.MapGet("/api/problems", async (TreasureContext db) =>
 {
     var p = await db.Problems.Include(x => x.Result)
         .ToListAsync();
+  
     return Results.Ok(p.Select(p => new ProblemDetailDto(p.Id, p.N, p.M, p.P,
         JsonSerializer.Deserialize<int[][]>(p.MatrixJson), p.CreatedAt, p.Result?.Answer)));
+});
+
+app.MapGet("/api/problems/{id:int}", async (int id, TreasureContext db) =>
+{
+    var p = await db.Problems.Include(x => x.Result).FirstOrDefaultAsync(x => x.Id == id);
+    if (p == null) return Results.NotFound();
+    var matrix = JsonSerializer.Deserialize<int[][]>(p.MatrixJson) ?? Array.Empty<int[]>();
+    return Results.Ok(new ProblemDetailDto(p.Id, p.N, p.M, p.P, matrix, p.CreatedAt, p.Result?.Answer));
+});
+
+app.MapPost("/api/problems/{id:int}/solve", async (int id, TreasureContext db) =>
+{
+    var p = await db.Problems.Include(x => x.Result).FirstOrDefaultAsync(x => x.Id == id);
+    if (p == null) return Results.NotFound();
+    var validation = new CreateProblemValidation().Validate(new CreateProblemDto(p.N, p.M, p.P,
+        JsonSerializer.Deserialize<int[][]>(p.MatrixJson) ));
+    if (validation is not null)
+    {
+        return validation;
+    }
+    
+    var matrix = JsonSerializer.Deserialize<int[][]>(p.MatrixJson) ?? Array.Empty<int[]>();
+
+    var ans = CaculatorTretureHunt(p.N, p.M, p.P, matrix);
+
+    if (p.Result == null) db.Results.Add(new Result { ProblemId = p.Id, Answer = ans });
+    else p.Result.Answer = ans;
+    await db.SaveChangesAsync();
+
+    return Results.Ok(new { p.Id, Answer = ans });
 });
 
 app.MapPost("api/problems", async (CreateProblemDto dto, TreasureContext db) =>
@@ -59,7 +90,7 @@ app.MapPost("api/problems", async (CreateProblemDto dto, TreasureContext db) =>
     var res = new Result { ProblemId = treatureHunt.Id, Answer = ans };
     db.Results.Add(res);
     await db.SaveChangesAsync();
-    return Results.Created();
+    return Results.Created($"/api/problems/{treatureHunt.Id}", new { treatureHunt.Id, Answer = ans });
 });
 
 static double CaculatorTretureHunt(int n, int m, int p, int[][] a)
@@ -105,7 +136,7 @@ static double CaculatorTretureHunt(int n, int m, int p, int[][] a)
         for (int j = 0; j < cur.Count; j++)
         {
             // Tạo biến tạm lưu giá trị tốt nhất.
-            double best = double.PositiveInfinity;
+            double best = double.MaxValue;
             // giống với tính toán từ start đến p nhỏ nhất
             for (int iPrev = 0; iPrev < prev.Count; iPrev++)
             {

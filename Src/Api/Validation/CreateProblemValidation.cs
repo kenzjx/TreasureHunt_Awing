@@ -14,6 +14,7 @@ public class CreateProblemValidation
             return Results.BadRequest("độ dài ma trận không hợp lệ!")
                 ;
         int countP = 0;
+        var counts = new int[dto.P + 1]; // 0..p
         for (int i = 0; i < dto.N; i++)
         {
             if (dto.Matrix[i].Length != dto.M) return Results.BadRequest($"Hàng {i} không khớp!");
@@ -27,6 +28,10 @@ public class CreateProblemValidation
         }
         
         if (countP != 1) return Results.BadRequest("Phải có 1 ô bằng với p");
+        // Mỗi mức 1..p phải có ít nhất 1 ô
+        for (int v = 1; v <= dto.P; v++)
+            if (counts[v] == 0)
+                return Results.BadRequest($"Bạn thiếu 1 mức rương nào đó từ [1..p]");
         return null;
     }
 }
